@@ -1,52 +1,99 @@
-div align="center">
+<!-- =========================================================
+     README — ABSA PLN Mobile dengan IndoBERT
+     Ganti bagian <USERNAME_GITHUB>, <NAMA_REPOSITORY>, dan URL
+     sesuai dengan repository yang digunakan.
+========================================================== -->
 
-Analisis Sentimen Berbasis Aspek pada Review PLN Mobile dengan IndoBERT
+<div align="center">
 
-Implementasi Aspect-Based Sentiment Analysis (ABSA) untuk mendeteksi kategori aspek dan mengklasifikasikan sentimen pada ulasan pengguna PLN Mobile.
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:0F172A,45:1D4ED8,100:06B6D4&text=ABSA%20PLN%20Mobile&fontColor=FFFFFF&fontSize=46&fontAlignY=38&desc=Aspect-Based%20Sentiment%20Analysis%20menggunakan%20IndoBERT&descAlignY=59&descSize=18&animation=fadeIn" alt="ABSA PLN Mobile Header"/>
 
+Analisis Sentimen Berbasis Aspek pada Review PLN Mobile
 
+Deteksi aspek dan klasifikasi sentimen ulasan berbahasa Indonesia menggunakan IndoBERT.
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch"/>
+  <img src="https://img.shields.io/badge/Hugging%20Face-Transformers-FFD21E?style=for-the-badge&logo=huggingface&logoColor=111827" alt="Hugging Face"/>
+  <img src="https://img.shields.io/badge/Model-IndoBERT-16A34A?style=for-the-badge" alt="IndoBERT"/>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Task-ABSA-7C3AED?style=flat-square" alt="ABSA"/>
+  <img src="https://img.shields.io/badge/Aspects-3-0891B2?style=flat-square" alt="3 Aspects"/>
+  <img src="https://img.shields.io/badge/Scenarios-4-F97316?style=flat-square" alt="4 Scenarios"/>
+  <img src="https://img.shields.io/badge/Status-Academic%20Project-475569?style=flat-square" alt="Academic Project"/>
+</p>
+
+Ringkasan ·Dataset ·Metodologi ·Hasil ·Quick Start ·Inference
 
 </div>
 
-Tentang Proyek
+✨ Ringkasan Proyek
 
-Proyek ini merupakan implementasi tugas akhir mengenai Aspect-Based Sentiment Analysis (ABSA) pada ulasan pelanggan aplikasi PLN Mobile menggunakan model IndoBERT.
+Proyek ini menerapkan Aspect-Based Sentiment Analysis (ABSA) pada ulasan pengguna aplikasi PLN Mobile menggunakan model IndoBERT. Berbeda dengan analisis sentimen umum yang hanya menghasilkan satu polaritas untuk seluruh ulasan, sistem ini dirancang untuk:
 
-Berbeda dengan analisis sentimen biasa yang hanya menghasilkan satu sentimen untuk keseluruhan ulasan, ABSA mampu memberikan informasi yang lebih rinci dengan:
+mendeteksi kategori aspek melalui Aspect Category Detection (ACD); dan
 
-mendeteksi aspek yang dibahas dalam ulasan melalui Aspect Category Detection (ACD); dan
+menentukan sentimen pada setiap aspek melalui Aspect Sentiment Classification (ASC).
 
-menentukan polaritas sentimen pada setiap aspek melalui Aspect Sentiment Classification (ASC).
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><b>2.798</b><br/><sub>Data setelah filtering</sub></td>
+    <td align="center"><b>3</b><br/><sub>Kategori aspek</sub></td>
+    <td align="center"><b>4</b><br/><sub>Skenario eksperimen</sub></td>
+    <td align="center"><b>98,94%</b><br/><sub>Accuracy terbaik</sub></td>
+  </tr>
+</table>
+</div>
 
-Tiga kategori aspek yang digunakan dalam penelitian ini adalah:
+[!NOTE]Repository ini merupakan proyek akademik dan tidak berafiliasi secara resmi dengan PT PLN (Persero).
 
-Aplikasi — performa, fitur, login, antarmuka, error, dan pengalaman penggunaan aplikasi;
+Aspek yang Dianalisis
 
-Layanan — pelayanan petugas, pengaduan, respons, penanganan gangguan, dan komunikasi;
+Aspek
 
-Pembayaran — pembayaran tagihan, pembelian token, transaksi, metode pembayaran, dan kegagalan transaksi.
+Cakupan Informasi
 
-Catatan: Proyek ini dibuat untuk keperluan akademik dan tidak berafiliasi secara resmi dengan PT PLN (Persero).
+Contoh Ekspresi
 
-Tujuan
+📱 Aplikasi
 
-Proyek ini bertujuan untuk:
+fitur, login, antarmuka, performa, error
 
-mengimplementasikan IndoBERT untuk mendeteksi kategori aspek pada ulasan PLN Mobile;
+aplikasinya mudah digunakan
 
-mengimplementasikan IndoBERT untuk menentukan sentimen positif atau negatif pada setiap aspek;
+🧑‍🔧 Layanan
 
-membandingkan representasi input fulltext dan span;
+petugas, pengaduan, respons, gangguan
 
-membandingkan strategi fine-tuning freeze dan unfreeze;
+petugas cepat menanggapi laporan
 
-membandingkan classifier head 1 layer dan 2 layer; serta
+💳 Pembayaran
 
-mengevaluasi model menggunakan accuracy, precision, recall, Micro F1, dan Macro F1.
+tagihan, token, transaksi, metode bayar
 
-Dataset
+pembayaran token sering gagal
 
-Dataset dikumpulkan dari ulasan aplikasi PLN Mobile di Google Play Store melalui proses scraping. Data kemudian dibersihkan dan dianotasi secara manual oleh dua anotator.
+🎯 Tujuan Penelitian
+
+Mengimplementasikan IndoBERT untuk mendeteksi aspek pada ulasan pelanggan PLN Mobile.
+
+Mengklasifikasikan sentimen positif atau negatif pada setiap aspek yang terdeteksi.
+
+Membandingkan representasi input fulltext dan span.
+
+Membandingkan strategi fine-tuning freeze dan unfreeze.
+
+Membandingkan classifier head 1 layer dan 2 layer.
+
+Mengevaluasi performa menggunakan accuracy, precision, recall, Micro F1, dan Macro F1.
+
+🗃️ Dataset
+
+Dataset diperoleh dari ulasan aplikasi PLN Mobile di Google Play Store melalui proses scraping, dilanjutkan dengan cleaning, anotasi manual oleh dua anotator, serta filtering label.
 
 Ringkasan Dataset
 
@@ -64,33 +111,35 @@ Data setelah filtering
 
 Data latih
 
-2.238 ulasan (80%)
+2.238 ulasan — 80%
 
 Data validasi
 
-280 ulasan (10%)
+280 ulasan — 10%
 
 Data uji
 
-280 ulasan (10%)
+280 ulasan — 10%
 
-Kategori aspek
+Representasi teks
 
-Aplikasi, Layanan, Pembayaran
+Fulltext dan Span
 
 Kelas sentimen
 
 Positif dan Negatif
 
-Label sentimen netral diubah menjadi null agar tidak dilibatkan pada pelatihan ASC. Ulasan yang tidak lagi mempunyai aspek setelah proses filtering dihapus dari dataset.
+Label sentimen netral diubah menjadi null agar tidak dilibatkan pada pelatihan ASC. Ulasan yang tidak lagi mempunyai aspek setelah filtering dikeluarkan dari dataset.
 
-Distribusi Aspek
+Distribusi Kemunculan Aspek
 
 Aspek
 
-Jumlah Kemunculan
+Jumlah
 
 Proporsi
+
+Visual
 
 Aplikasi
 
@@ -98,11 +147,15 @@ Aplikasi
 
 50,4%
 
+████████████████████
+
 Layanan
 
 1.294
 
 34,0%
+
+██████████████
 
 Pembayaran
 
@@ -110,7 +163,9 @@ Pembayaran
 
 15,6%
 
-Contoh Struktur JSON
+██████
+
+Contoh Struktur Data
 
 {
   "clean_content": "aplikasinya mudah digunakan tetapi pembayaran token sering gagal",
@@ -125,26 +180,40 @@ Contoh Struktur JSON
   }
 }
 
-Karena dataset berisi ulasan pengguna, pastikan proses publikasi dan distribusinya tetap memperhatikan ketentuan sumber data, privasi, dan etika penelitian.
+[!IMPORTANT]Dataset berisi ulasan pengguna. Publikasi dan distribusi data perlu memperhatikan ketentuan sumber data, privasi, serta etika penelitian.
 
-Representasi Teks
+🔎 Fulltext vs Span
+
+<table>
+<tr>
+<td width="50%" valign="top">
 
 Fulltext
 
-Model menerima keseluruhan isi ulasan sebagai input sehingga dapat mempelajari konteks kalimat secara menyeluruh.
+Model menerima keseluruhan isi ulasan sehingga dapat memahami hubungan antarkata dan konteks kalimat secara menyeluruh.
 
-Aplikasi PLN Mobile sangat membantu, tetapi pembayaran token sering gagal.
+Aplikasi PLN Mobile sangat membantu,
+tetapi pembayaran token sering gagal.
+
+Kelebihan: konteks lebih lengkap.Tantangan: informasi dari beberapa aspek dapat saling memengaruhi.
+
+</td>
+<td width="50%" valign="top">
 
 Span
 
-Model hanya menerima potongan teks yang secara langsung merepresentasikan aspek atau opini tertentu.
+Model hanya menerima potongan teks yang secara langsung berkaitan dengan aspek atau opini tertentu.
 
 aplikasi sangat membantu
 pembayaran token sering gagal
 
-Skenario Pemodelan
+Kelebihan: informasi lebih fokus.Tantangan: konteks di luar potongan teks dapat hilang.
 
-Empat skenario eksperimen yang digunakan adalah:
+</td>
+</tr>
+</table>
+
+🧪 Skenario Pemodelan
 
 Skenario
 
@@ -158,15 +227,15 @@ ACD Fulltext
 
 Ulasan lengkap
 
-Multi-label classification
+Multi-label
 
-Keberadaan aspek aplikasi, layanan, dan pembayaran
+Keberadaan tiga aspek
 
 ACD Span
 
 Potongan teks
 
-Single-label classification
+Single-label
 
 Satu kategori aspek
 
@@ -174,49 +243,88 @@ ASC Fulltext
 
 Ulasan lengkap
 
-Multi-label classification dengan mask
+Multi-label + mask
 
-Sentimen setiap aspek yang tersedia
+Sentimen tiap aspek tersedia
 
 ASC Span
 
 Potongan teks
 
-Single-label/binary classification
+Binary classification
 
-Sentimen positif atau negatif
+Positif atau negatif
 
-Fungsi Aktivasi dan Loss
+<details>
+<summary><b>Detail loss function dan fungsi aktivasi</b></summary>
+<br/>
 
-ACD Fulltext: BCEWithLogitsLoss dengan pos_weight, kemudian sigmoid dan threshold 0.5.
+Skenario
 
-ACD Span: CrossEntropyLoss dengan class_weight, kemudian softmax/argmax.
+Loss
 
-ASC Fulltext: BCEWithLogitsLoss dengan pos_weight dan label_mask, kemudian sigmoid dan threshold 0.5.
+Konversi Logits
 
-ASC Span: CrossEntropyLoss dengan class_weight, kemudian softmax/argmax.
+ACD Fulltext
 
-Alur Penelitian
+BCEWithLogitsLoss(pos_weight=...)
 
-flowchart TD
-    A[Scraping Ulasan PLN Mobile] --> B[Cleaning Teks]
-    B --> C[Anotasi Aspek, Span, dan Sentimen]
-    C --> D[Filtering Label]
-    D --> E[Exploratory Data Analysis]
-    E --> F[Pembagian Train, Validation, dan Test]
-    F --> G1[ACD Fulltext]
-    F --> G2[ACD Span]
-    F --> G3[ASC Fulltext]
-    F --> G4[ASC Span]
-    G1 --> H[Fine-tuning IndoBERT]
-    G2 --> H
-    G3 --> H
-    G4 --> H
-    H --> I[Evaluasi Model]
-    I --> J[Stratified 5-Fold Cross Validation]
-    J --> K[Error Analysis dan Inference]
+Sigmoid + threshold 0.5
 
-Konfigurasi Eksperimen
+ACD Span
+
+CrossEntropyLoss(weight=...)
+
+Softmax / Argmax
+
+ASC Fulltext
+
+BCEWithLogitsLoss(pos_weight=...) + label_mask
+
+Sigmoid + threshold 0.5
+
+ASC Span
+
+CrossEntropyLoss(weight=...)
+
+Softmax / Argmax
+
+</details>
+
+🧭 Metodologi
+
+flowchart LR
+    A([Mulai]) --> B[Scraping Ulasan]
+    B --> C[Cleaning Teks]
+    C --> D[Anotasi Manual]
+    D --> E[Filtering Label]
+    E --> F[Exploratory Data Analysis]
+    F --> G[Split 80 : 10 : 10]
+
+    G --> H1[ACD Fulltext]
+    G --> H2[ACD Span]
+    G --> H3[ASC Fulltext]
+    G --> H4[ASC Span]
+
+    H1 --> I[Fine-tuning IndoBERT]
+    H2 --> I
+    H3 --> I
+    H4 --> I
+
+    I --> J[Evaluasi Model]
+    J --> K[Stratified 5-Fold]
+    K --> L[Error Analysis]
+    L --> M[Inference]
+    M --> N([Selesai])
+
+    classDef data fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E;
+    classDef model fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95;
+    classDef eval fill:#DCFCE7,stroke:#16A34A,color:#14532D;
+    class B,C,D,E,F,G data;
+    class H1,H2,H3,H4,I model;
+    class J,K,L,M eval;
+
+Konfigurasi Dasar
 
 Parameter
 
@@ -258,7 +366,7 @@ Warmup steps
 
 10% dari total training steps
 
-Fine-tuning strategy
+Fine-tuning
 
 Freeze dan Unfreeze
 
@@ -266,17 +374,25 @@ Classifier head
 
 1 layer dan 2 layer
 
-Pada strategi freeze, parameter encoder IndoBERT tidak diperbarui dan pelatihan difokuskan pada classifier head. Pada strategi unfreeze, seluruh parameter encoder dan classifier head diperbarui menggunakan dataset target.
+Freeze dan Unfreeze
 
-Hasil Eksperimen
+FREEZE
+Input → Tokenizer → IndoBERT Encoder 🔒 → Classifier Head 🔓 → Prediction
 
-Konfigurasi Terbaik Setiap Skenario
+UNFREEZE
+Input → Tokenizer → IndoBERT Encoder 🔓 → Classifier Head 🔓 → Prediction
+
+Pada strategi freeze, bobot encoder IndoBERT tidak diperbarui. Pada strategi unfreeze, seluruh parameter encoder dan classifier head diperbarui agar model dapat beradaptasi dengan karakteristik ulasan PLN Mobile.
+
+🏆 Hasil Eksperimen
+
+Performa Terbaik per Skenario
 
 Skenario
 
-Strategi Terbaik
+Fine-tuning
 
-Classifier Head
+Head
 
 Accuracy
 
@@ -332,19 +448,30 @@ Unfreeze
 
 0,9674
 
+<div align="center">
+
+🥇 Konfigurasi Terbaik Keseluruhan
+
+ASC Fulltext · Unfreeze · Classifier Head 1 Layer
+
+<img src="https://img.shields.io/badge/Accuracy-98.94%25-16A34A?style=for-the-badge" alt="Accuracy 98.94%"/>
+<img src="https://img.shields.io/badge/Macro%20F1-98.85%25-0284C7?style=for-the-badge" alt="Macro F1 98.85%"/>
+
+</div>
+
 Temuan Utama
 
-ACD Span memberikan performa deteksi aspek terbaik karena model menerima potongan teks yang lebih terfokus pada aspek tertentu.
+ACD Span unggul untuk deteksi aspek. Potongan teks membuat model lebih fokus pada informasi yang berkaitan langsung dengan kategori aspek.
 
-ASC Fulltext memberikan performa klasifikasi sentimen terbaik karena model dapat menggunakan konteks ulasan secara lebih menyeluruh.
+ASC Fulltext unggul untuk klasifikasi sentimen. Konteks ulasan yang lengkap membantu model memahami polaritas pada setiap aspek.
 
-Strategi unfreeze secara umum menghasilkan performa yang lebih baik daripada freeze.
+Unfreeze lebih konsisten daripada freeze. Pembaruan seluruh parameter IndoBERT membantu model beradaptasi dengan domain PLN Mobile.
 
-Classifier head yang lebih kompleks tidak selalu meningkatkan performa karena representasi kontekstual IndoBERT sudah cukup informatif.
+Head lebih kompleks tidak selalu lebih baik. Representasi IndoBERT sudah cukup informatif sehingga 1 layer dapat menghasilkan performa terbaik pada beberapa skenario.
 
 Stratified 5-Fold Cross Validation
 
-Validasi silang dilakukan pada konfigurasi terbaik, yaitu ASC Fulltext + Unfreeze + 1 Layer.
+Validasi silang diterapkan pada konfigurasi terbaik: ASC Fulltext + Unfreeze + 1 Layer.
 
 Metrik
 
@@ -364,115 +491,140 @@ Macro F1
 
 0,0047
 
-Standar deviasi yang rendah menunjukkan bahwa performa model relatif stabil pada beberapa variasi pembagian data.
+Nilai standar deviasi yang rendah menunjukkan bahwa performa model relatif stabil pada beberapa variasi pembagian data.
 
-Teknologi yang Digunakan
+🛠️ Tech Stack
 
-Python
+<div align="center">
+
+Data & Analysis
+
+Modeling
+
+Evaluation
+
+Environment
+
+pandas
 
 PyTorch
 
-Hugging Face Transformers
-
-IndoBERT
-
 scikit-learn
 
-pandas dan NumPy
+Kaggle Notebook
+
+NumPy
+
+Transformers
+
+Confusion Matrix
+
+Google Colab
 
 Matplotlib
 
+IndoBERT
+
+Classification Report
+
+Jupyter Notebook
+
 Google Play Scraper
 
-Kaggle Notebook atau Google Colab
+AdamW
 
-Struktur Repositori yang Disarankan
+Stratified K-Fold
 
-Sesuaikan nama file pada bagian ini dengan struktur aktual repositori.
+GPU / CUDA
+
+</div>
+
+📁 Struktur Repositori
+
+Sesuaikan bagian ini dengan nama file dan folder aktual pada repository.
 
 .
 ├── data/
-│   ├── raw/                     # Data hasil scraping
-│   ├── processed/               # Data setelah cleaning dan filtering
-│   └── absa_dataset.json        # Dataset berlabel
+│   ├── raw/                         # Data hasil scraping
+│   ├── processed/                   # Data setelah cleaning dan filtering
+│   └── absa_dataset.json            # Dataset hasil anotasi
+│
 ├── notebooks/
 │   ├── 01_scraping.ipynb
 │   ├── 02_preprocessing_eda.ipynb
 │   ├── 03_training_experiment.ipynb
 │   ├── 04_kfold_validation.ipynb
 │   └── 05_inference.ipynb
+│
 ├── src/
 │   ├── dataset.py
 │   ├── model.py
 │   ├── train.py
 │   ├── evaluate.py
 │   └── inference.py
-├── models/                      # Checkpoint model
-├── results/                     # Hasil evaluasi dan visualisasi
+│
+├── models/                          # Checkpoint model
+├── results/                         # Metrik dan visualisasi
 ├── requirements.txt
+├── LICENSE
 └── README.md
 
-Instalasi
+🚀 Quick Start
 
 1. Clone Repository
 
-git clone <URL_REPOSITORY_ANDA>
+git clone https://github.com/<USERNAME_GITHUB>/<NAMA_REPOSITORY>.git
 cd <NAMA_REPOSITORY>
 
 2. Buat Virtual Environment
 
 python -m venv .venv
 
-Aktivasi pada Windows:
+<details>
+<summary><b>Aktivasi virtual environment</b></summary>
+<br/>
+
+Windows
 
 .venv\Scripts\activate
 
-Aktivasi pada Linux/macOS:
+Linux / macOS
 
 source .venv/bin/activate
+
+</details>
 
 3. Instal Dependensi
 
 pip install -r requirements.txt
 
-Apabila requirements.txt belum tersedia, dependensi utama dapat diinstal dengan:
+Apabila requirements.txt belum tersedia:
 
 pip install torch transformers scikit-learn pandas numpy matplotlib tqdm google-play-scraper
 
-Menjalankan Eksperimen
-
-Implementasi penelitian dikembangkan menggunakan notebook. Urutan eksekusi yang disarankan adalah:
-
-jalankan notebook scraping untuk mengumpulkan ulasan;
-
-lakukan cleaning, anotasi, dan filtering label;
-
-jalankan EDA dan pembagian dataset;
-
-jalankan eksperimen ACD dan ASC;
-
-pilih konfigurasi berdasarkan Macro F1 terbaik;
-
-jalankan Stratified K-Fold Cross Validation; dan
-
-lakukan inference serta error analysis.
-
-Sebelum menjalankan notebook, sesuaikan variabel lokasi data dan output model, misalnya:
+4. Sesuaikan Path
 
 DATA_PATH = "data/absa_dataset.json"
 MODEL_OUTPUT_PATH = "models/best_model.pt"
 RESULT_OUTPUT_PATH = "results/"
 
-Penggunaan GPU sangat disarankan untuk mempercepat proses fine-tuning IndoBERT.
+5. Jalankan Pipeline
 
-Contoh Inference
+Scraping → Cleaning → Labelling → Filtering → EDA
+→ Training → Evaluation → K-Fold → Inference
+
+[!TIP]Gunakan GPU untuk mempercepat proses fine-tuning IndoBERT.
+
+🔮 Contoh Inference
+
+Input
 
 review = "Aplikasinya mudah digunakan, tetapi pembayaran token sering gagal."
 
 hasil = predict_absa(review)
 print(hasil)
 
-Contoh keluaran:
+Output
 
 {
   "ulasan": "Aplikasinya mudah digunakan, tetapi pembayaran token sering gagal.",
@@ -488,54 +640,60 @@ Contoh keluaran:
   ]
 }
 
-Nama fungsi dan format keluaran perlu disesuaikan dengan implementasi inference pada repositori.
+Nama fungsi dan format keluaran perlu disesuaikan dengan implementasi inference pada repository.
 
-Evaluasi
+📏 Evaluasi Model
 
-Metrik yang digunakan meliputi:
+Metrik
 
-Accuracy untuk mengukur proporsi prediksi yang benar;
+Fungsi
 
-Precision untuk mengukur ketepatan prediksi kelas;
+Accuracy
 
-Recall untuk mengukur kemampuan menemukan seluruh data pada kelas terkait;
+Mengukur proporsi seluruh prediksi yang benar
 
-Micro F1 untuk mengevaluasi performa berdasarkan gabungan seluruh prediksi; dan
+Precision
 
-Macro F1 untuk memberikan bobot evaluasi yang sama pada setiap kelas atau aspek.
+Mengukur ketepatan prediksi pada suatu kelas
 
-Macro F1 digunakan sebagai pertimbangan utama dalam pemilihan konfigurasi terbaik karena distribusi aspek dan sentimen pada dataset tidak seimbang.
+Recall
 
-Keterbatasan
+Mengukur kemampuan menemukan seluruh data pada kelas terkait
 
-Aspek yang dianalisis hanya mencakup aplikasi, layanan, dan pembayaran.
+Micro F1
 
-Klasifikasi sentimen dibatasi menjadi positif dan negatif.
+Menggabungkan seluruh prediksi sebagai satu kesatuan
 
-Model yang dibandingkan hanya menggunakan IndoBERT dengan strategi freeze dan unfreeze.
+Macro F1
 
-Span yang digunakan berasal dari hasil anotasi manual, bukan hasil ekstraksi span otomatis.
+Memberikan bobot yang setara pada setiap kelas atau aspek
 
-Model masih dapat mengalami kesalahan pada ulasan ambigu, aspek implisit, bahasa tidak baku, dan ulasan yang membahas banyak aspek dengan sentimen berbeda.
+Macro F1 digunakan sebagai pertimbangan utama dalam pemilihan konfigurasi karena distribusi aspek dan sentimen pada dataset tidak seimbang.
 
-Pengembangan Selanjutnya
+⚠️ Keterbatasan
 
-Beberapa pengembangan yang dapat dilakukan:
+Aspek dibatasi pada aplikasi, layanan, dan pembayaran.
 
-menambahkan kategori aspek lain, seperti gangguan listrik, informasi tagihan, atau fitur pengaduan;
+Sentimen hanya terdiri dari positif dan negatif.
 
-mempertahankan kelas sentimen netral atau menambahkan kelas campuran;
+Model utama terbatas pada IndoBERT.
 
-membandingkan IndoBERT dengan IndoBERT-large, RoBERTa berbahasa Indonesia, atau model transformer lainnya;
+Span diperoleh dari anotasi manual, bukan ekstraksi otomatis.
 
-menerapkan partial freezing pada beberapa layer encoder;
+Kesalahan masih dapat terjadi pada ulasan ambigu, aspek implisit, bahasa tidak baku, atau ulasan multi-aspek dengan polaritas berbeda.
 
-membangun ekstraksi span otomatis;
+🗺️ Roadmap Pengembangan
 
-memperluas jumlah dan variasi data; serta
+Menambah kategori aspek lain.
 
-mengembangkan aplikasi demo menggunakan Streamlit, FastAPI, atau Gradio.
+Mempertahankan kelas sentimen netral.
 
-Penulis
+Membandingkan IndoBERT dengan transformer Indonesia lainnya.
 
-Muhammad Yazid HakimProgram Studi Sarjana Sains DataFakultas Informatika, Universitas TelkomBandung, Indonesia
+Menerapkan partial freezing pada encoder.
+
+Mengembangkan ekstraksi span otomatis.
+
+Membuat demo dengan Streamlit, FastAPI, atau Gradio.
+
+Menambahkan unit testing dan workflow CI/CD
